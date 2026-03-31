@@ -36,28 +36,30 @@ const Menu: React.FC = () => {
   if (error) return <div>Error: {error}</div>
 
   return (
-    <nav className="main-navigation">
-      <div className="nav-links-section">
-        <NavLink to="/" className="nav-link" end>Home</NavLink>
-        <NavLink to="/collection" className="nav-link">Collections</NavLink>
-        <NavLink to="/config" className="nav-link">Config</NavLink>
-        <NavLink to="/tests" className="nav-link">Tests</NavLink>
-      </div>
-      <hr className="nav-divider" />
-      <div className="dynamic-menu-items">
-        {menuItems.map((item) => (
-          <NavLink
-            key={item.id}
-            to={`/chat/${item.id}`}
-            className={({ isActive }) =>
-              `menu-item ${isActive ? 'menu-item-active' : ''}`
-            }
-          >
-            {item.title}
-          </NavLink>
-        ))}
-      </div>
-    </nav>
+    <div className="menu">
+      <nav className="main-navigation">
+        <div className="nav-links-section">
+          <NavLink to="/" className="nav-link" end>Home</NavLink>
+          <NavLink to="/collection" className="nav-link">Collections</NavLink>
+          <NavLink to="/config" className="nav-link">Config</NavLink>
+          <NavLink to="/tests" className="nav-link">Tests</NavLink>
+        </div>
+        <hr className="nav-divider" />
+        <div className="dynamic-menu-items">
+          {menuItems.map((item) => (
+            <NavLink
+              key={item.id}
+              to={`/chat/${item.id}`}
+              className={({ isActive }) =>
+                `menu-item ${isActive ? 'menu-item-active' : ''}`
+              }
+            >
+              {item.title}
+            </NavLink>
+          ))}
+        </div>
+      </nav>
+    </div>
   )
 }
 

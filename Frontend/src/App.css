@@ -1,103 +1,193 @@
 .container {
   display: flex;
+  flex-direction: row;
   height: 100vh;
   width: 100vw;
   background-color: var(--background-color);
+  background-image: var(--background-gradient);
+  background-attachment: fixed;
   overflow: hidden;
   min-height: 0;
+  gap: 1rem;
 }
 
 .menu {
-  flex: 0 0 250px;
-  background-color: var(--background-color);
-  border-right: 1px solid var(--button-border);
+  width: 280px !important;
+  max-width: 280px !important;
+  min-width: 280px !important;
+  flex-basis: 280px !important;
+  flex-shrink: 0 !important;
+  flex-grow: 0 !important;
+  background: transparent;
   height: 100vh;
   overflow-y: auto;
+  overflow-x: hidden;
+  padding: 1rem;
+  box-sizing: border-box;
+}
+
+.menu::-webkit-scrollbar {
+  width: 6px;
+}
+
+.menu::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.menu::-webkit-scrollbar-thumb {
+  background: rgba(91, 79, 255, 0.3);
+  border-radius: 3px;
+}
+
+.menu::-webkit-scrollbar-thumb:hover {
+  background: rgba(91, 79, 255, 0.5);
 }
 
 .content {
-  flex: 1 1 0;
+  flex: 1 1 auto;
   min-height: 0;
-  padding: 20px;
-  background-color: var(--background-color);
+  min-width: 0;
+  padding: 2rem;
+  background: transparent;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
+}
+
+.content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.content::-webkit-scrollbar-thumb {
+  background: rgba(91, 79, 255, 0.3);
+  border-radius: 3px;
+}
+
+.content::-webkit-scrollbar-thumb:hover {
+  background: rgba(91, 79, 255, 0.5);
 }
 
 /* Config page styles */
 .config-container {
   max-width: 600px;
   margin: 0 auto;
-  padding: 20px;
+  padding: 0;
+  width: 100%;
 }
 
 .config-container h2 {
-  margin-bottom: 30px;
+  margin-bottom: 2rem;
   color: var(--text-color);
-  font-size: 2em;
+  font-size: 2.2em;
+  font-weight: 700;
 }
 
 .config-form {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 1.5rem;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: var(--glass-shadow);
 }
 
 .form-group {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 0.75rem;
 }
 
 .form-group label {
-  font-weight: 500;
+  font-weight: 600;
   color: var(--text-color);
-  font-size: 1em;
+  font-size: 1rem;
+  letter-spacing: -0.01em;
 }
 
 .form-input {
-  padding: 12px 16px;
-  border: 1px solid var(--button-border);
-  border-radius: 8px;
-  font-size: 1em;
+  padding: 0.875rem 1.25rem;
+  border: 1px solid var(--input-border);
+  border-radius: 10px;
+  font-size: 1rem;
   font-family: inherit;
-  background-color: var(--button-bg);
+  background-color: var(--input-bg);
   color: var(--text-color);
-  transition: border-color 0.25s;
+  backdrop-filter: var(--glass-blur);
+  transition: all 0.3s ease;
+  box-shadow: var(--glass-shadow);
+}
+
+.form-input:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  border-color: rgba(91, 79, 255, 0.3);
 }
 
 .form-input:focus {
   outline: none;
   border-color: var(--primary-color);
+  background-color: rgba(255, 255, 255, 0.15);
+  box-shadow: var(--glass-shadow), 0 0 0 3px rgba(91, 79, 255, 0.15);
 }
 
 .form-input::placeholder {
-  color: #888;
+  color: var(--text-secondary);
+  opacity: 0.8;
 }
 
 .form-actions {
   display: flex;
-  gap: 12px;
+  gap: 1rem;
   align-items: center;
-  margin-top: 20px;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(91, 79, 255, 0.1);
 }
 
 .save-button {
-  background-color: var(--primary-color);
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-hover) 100%);
   color: white;
-  border: none;
-  padding: 12px 24px;
-  font-weight: 500;
-  transition: background-color 0.25s;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 0.875rem 2rem;
+  font-weight: 600;
+  border-radius: 10px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 8px 20px rgba(91, 79, 255, 0.25);
+  cursor: pointer;
+  font-size: 1rem;
 }
 
 .save-button:hover {
-  background-color: var(--primary-hover);
-  border-color: var(--primary-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(91, 79, 255, 0.35);
+}
+
+.save-button:active {
+  transform: translateY(0);
 }
 
 .theme-toggle {
-  padding: 8px 12px;
-  font-size: 1.2em;
+  padding: 0.75rem;
+  font-size: 1.3em;
+  background: var(--button-bg);
+  border: 1px solid var(--button-border);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.theme-toggle:hover {
+  background: rgba(255, 255, 255, 0.12);
+  transform: scale(1.1);
 }

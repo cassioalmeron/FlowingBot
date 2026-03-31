@@ -1,28 +1,74 @@
+/* Import fonts for glassmorphism aesthetic */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Poppins:wght@700;800&display=swap');
+
+/* Glassmorphism Design System */
 :root {
-  --background-color: #ffffff;
-  --text-color: #213547;
-  --primary-color: #646cff;
-  --primary-hover: #747bff;
-  --button-bg: #f9f9f9;
-  --button-border: transparent;
+  /* Light Theme */
+  --background-color: #f5f7ff;
+  --background-gradient: linear-gradient(135deg, #f5f7ff 0%, #e8f0ff 50%, #f0e8ff 100%);
+  --text-color: #1a1f3a;
+  --text-secondary: #5a6b7d;
+  --primary-color: #5b4fff;
+  --primary-hover: #4a3ce0;
+  --secondary-color: #00d4ff;
+  --accent-color: #ff6b9d;
+
+  /* Glassmorphism */
+  --glass-bg: rgba(255, 255, 255, 0.12);
+  --glass-border: rgba(255, 255, 255, 0.25);
+  --glass-blur: blur(20px);
+  --glass-shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
+
+  /* Component tokens */
+  --button-bg: rgba(91, 79, 255, 0.12);
+  --button-border: rgba(91, 79, 255, 0.25);
+  --input-bg: rgba(255, 255, 255, 0.1);
+  --input-border: rgba(91, 79, 255, 0.2);
 }
 
 .dark {
-  --background-color: #242424;
-  --text-color: rgba(255, 255, 255, 0.87);
-  --primary-color: #646cff;
-  --primary-hover: #535bf2;
-  --button-bg: #1a1a1a;
-  --button-border: #646cff;
+  /* Dark Theme */
+  --background-color: #0f1419;
+  --background-gradient: linear-gradient(135deg, #0f1419 0%, #1a1f3a 50%, #2d1b4e 100%);
+  --text-color: #e4e6eb;
+  --text-secondary: #a8afbd;
+  --primary-color: #7c5dff;
+  --primary-hover: #9b7fff;
+  --secondary-color: #00d4ff;
+  --accent-color: #ff6b9d;
+
+  /* Glassmorphism */
+  --glass-bg: rgba(255, 255, 255, 0.08);
+  --glass-border: rgba(255, 255, 255, 0.15);
+  --glass-blur: blur(20px);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+
+  /* Component tokens */
+  --button-bg: rgba(124, 93, 255, 0.12);
+  --button-border: rgba(124, 93, 255, 0.25);
+  --input-bg: rgba(255, 255, 255, 0.06);
+  --input-border: rgba(124, 93, 255, 0.2);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
 }
 
 :root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
+  font-family: 'Outfit', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  line-height: 1.6;
   font-weight: 400;
   color-scheme: light dark;
   color: var(--text-color);
   background-color: var(--background-color);
+  background-image: var(--background-gradient);
+  background-attachment: fixed;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -33,52 +79,125 @@ a {
   font-weight: 500;
   color: var(--primary-color);
   text-decoration: inherit;
+  transition: color 0.3s ease;
 }
+
 a:hover {
   color: var(--primary-hover);
 }
 
 body {
   margin: 0;
-  display: flex;
-  place-items: center;
   min-width: 320px;
   min-height: 100vh;
 }
 
 h1 {
+  font-family: 'Poppins', sans-serif;
   font-size: 3.2em;
   line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: 2em;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+h3 {
+  font-size: 1.5em;
+  font-weight: 600;
 }
 
 button {
-  border-radius: 8px;
+  border-radius: 12px;
   border: 1px solid var(--button-border);
-  padding: 0.6em 1.2em;
+  padding: 0.75em 1.5em;
   font-size: 1em;
-  font-weight: 500;
+  font-weight: 600;
   font-family: inherit;
-  background-color: var(--button-bg);
+  background: var(--button-bg);
+  backdrop-filter: var(--glass-blur);
+  color: var(--text-color);
   cursor: pointer;
-  transition: border-color 0.25s;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: var(--glass-shadow);
 }
-button:hover {
+
+button:hover:not(:disabled) {
+  background: rgba(91, 79, 255, 0.2);
   border-color: var(--primary-color);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(91, 79, 255, 0.2);
 }
+
+button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 button:focus,
 button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
+  outline: none;
+  ring: 2px var(--primary-color);
+  box-shadow: var(--glass-shadow), 0 0 0 3px rgba(91, 79, 255, 0.2);
+}
+
+input, select, textarea {
+  font-family: inherit;
+  font-size: 1em;
+  color: var(--text-color);
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  backdrop-filter: var(--glass-blur);
+  border-radius: 10px;
+  padding: 0.75em 1em;
+  transition: all 0.3s ease;
+  box-shadow: var(--glass-shadow);
+}
+
+input:hover, select:hover, textarea:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(91, 79, 255, 0.3);
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  background: rgba(255, 255, 255, 0.15);
+  border-color: var(--primary-color);
+  box-shadow: var(--glass-shadow), 0 0 0 3px rgba(91, 79, 255, 0.15);
+}
+
+input::placeholder {
+  color: var(--text-secondary);
+  opacity: 0.8;
+}
+
+/* Glass Card Utility */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  box-shadow: var(--glass-shadow);
+  padding: 1.5rem;
+  transition: all 0.3s ease;
+}
+
+.glass-card:hover {
+  background: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 12px 48px rgba(91, 79, 255, 0.15);
 }
 
 @media (prefers-color-scheme: light) {
   :root {
-    color: #213547;
-    background-color: #ffffff;
-  }
-  a:hover {
-    color: #747bff;
-  }
-  button {
-    background-color: #f9f9f9;
+    color: #1a1f3a;
+    background-color: #f5f7ff;
   }
 }

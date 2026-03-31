@@ -52,50 +52,61 @@ const Collection: React.FC = () => {
   
     return (
     <div className="collection-container">
-        <h1>Collection Query</h1>
+        <h2>Collection Query</h2>
         <div className="collection-form">
-            <select
-              value={selectedCollection}
-              onChange={(e) => setSelectedCollection(e.target.value)}
-              className="collection-select"
-              required
-            >
-              <option value="">Select a collection</option>
-              {collections.map((collection, index) => (
-                <option key={index} value={collection}>
-                  {collection}
-                </option>
-              ))}
-            </select>
-            <input 
-              type="text" 
-              placeholder="Enter your query"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              className="query-input"
-            />
+            <div className="form-group">
+                <label htmlFor="collection-select">Collection</label>
+                <select
+                  id="collection-select"
+                  value={selectedCollection}
+                  onChange={(e) => setSelectedCollection(e.target.value)}
+                  className="form-input"
+                  required
+                >
+                  <option value="">Select a collection</option>
+                  {collections.map((collection, index) => (
+                    <option key={index} value={collection}>
+                      {collection}
+                    </option>
+                  ))}
+                </select>
+            </div>
 
-            <button 
-              onClick={handleQuery} 
-              className="query-button"
-              disabled={loading || queryLoading}
-            >
-              {queryLoading ? 'Querying...' : 'Query'}
-            </button>
+            <div className="form-group">
+                <label htmlFor="query-input">Query</label>
+                <input
+                  id="query-input"
+                  type="text"
+                  placeholder="Enter your query"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  className="form-input"
+                />
+            </div>
 
-            {queryResults.length > 0 && (
-              <div className="query-results">
+            <div className="form-actions">
+                <button
+                  onClick={handleQuery}
+                  className="save-button"
+                  disabled={loading || queryLoading}
+                >
+                  {queryLoading ? 'Querying...' : 'Query'}
+                </button>
+            </div>
+        </div>
+
+        {queryResults.length > 0 && (
+            <div className="query-results">
                 <h2>Results</h2>
                 <ul className="results-list">
-                  {queryResults.map((result, index) => (
-                    <li key={index} className="result-item">
-                      {result}
-                    </li>
-                  ))}
+                    {queryResults.map((result, index) => (
+                        <li key={index} className="result-item">
+                            {result}
+                        </li>
+                    ))}
                 </ul>
-              </div>
-            )}
-        </div>
+            </div>
+        )}
     </div>
   )
 }

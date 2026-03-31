@@ -1,13 +1,24 @@
 .spinner {
-  width: 20px;
-  height: 20px;
-  border: 3px solid var(--button-bg);
+  width: 28px;
+  height: 28px;
+  border: 3px solid rgba(91, 79, 255, 0.2);
   border-top: 3px solid var(--primary-color);
+  border-right: 3px solid rgba(0, 212, 255, 0.5);
   border-radius: 50%;
-  animation: spin 1s linear infinite;
+  animation: spin 1.2s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite;
+  box-shadow: 0 0 20px rgba(91, 79, 255, 0.3);
 }
 
 @keyframes spin {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
+  0% {
+    transform: rotate(0deg);
+    opacity: 1;
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(0, 212, 255, 0.4);
+  }
+  100% {
+    transform: rotate(360deg);
+    opacity: 1;
+  }
 } 
