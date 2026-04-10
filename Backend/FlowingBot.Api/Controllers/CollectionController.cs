@@ -41,7 +41,6 @@ namespace FlowingBot.Api.Controllers
             try
             {
                 foreach (var file in request.Files)
-                {
                     if (file.Length > 0)
                     {
                         string content;
@@ -59,7 +58,6 @@ namespace FlowingBot.Api.Controllers
                         var fileContent = new FileContent(file.FileName, memoryStream);
                         files.Add(fileContent);
                     }
-                }
 
                 await _vectorDatabaseService.GenerateEmbeddings(request.Name, files.ToArray());
 

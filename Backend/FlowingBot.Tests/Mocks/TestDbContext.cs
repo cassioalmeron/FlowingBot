@@ -6,15 +6,21 @@ namespace FlowingBot.Tests.Mocks
 {
     internal class TestDbContext : FlowingBotDbContext
     {
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        public TestDbContext() : base(CreateOptions())
+        {
+        }
+
+        private static DbContextOptions<FlowingBotDbContext> CreateOptions()
         {
             var rnd = new Random();
+            var builder = new DbContextOptionsBuilder<FlowingBotDbContext>();
 
-            // Here it configured the Memory Database
-            optionsBuilder.UseInMemoryDatabase($"Virtual-Database-Name-{rnd.Next(1, 1000)}")
+            builder.UseInMemoryDatabase($"Virtual-Database-Name-{rnd.Next(1, 1000)}")
                 .UseQueryTrackingBehavior(QueryTrackingBehavior.NoTracking)
                 .EnableSensitiveDataLogging()
                 .EnableDetailedErrors();
+
+            return builder.Options;
         }
     }
 }

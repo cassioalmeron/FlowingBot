@@ -11,8 +11,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace FlowingBot.Core.Migrations
 {
     [DbContext(typeof(FlowingBotDbContext))]
-    [Migration("20250627233300_InicialMigration")]
-    partial class InicialMigration
+    [Migration("20260401224701_InitialSchema")]
+    partial class InitialSchema
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)

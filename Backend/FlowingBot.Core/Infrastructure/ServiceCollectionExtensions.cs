@@ -17,7 +17,7 @@ namespace FlowingBot.Core.Infrastructure
             services.AddScoped<LlmServiceFactory>();
 
             // Register ILlmService using factory pattern
-            services.AddScoped<ILlmService>(provider =>
+            services.AddScoped(provider =>
             {
                 var factory = provider.GetRequiredService<LlmServiceFactory>();
                 return factory.CreateLlmService();

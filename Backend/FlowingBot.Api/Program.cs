@@ -60,7 +60,32 @@ builder.Services.AddSwaggerGen();
 
 builder.Services.AddInfrastructuralServices();
 
-builder.Services.AddDbContext<FlowingBotDbContext>();
+var databaseProvider = Environment.GetEnvironmentVariable("DATABASE_PROVIDER") ?? "sqlite";
+var connectionString = Environment.GetEnvironmentVariable("DATABASE_CONNECTION_STRING");
+//var databaseProvider = "postgres";
+//var connectionString = "Host=localhost;Port=5432;Database=FlowingBot;Username=postgres;Password=postgres";
+
+builder.Services.AddDbContext<FlowingBotDbContext>((sp, options) =>
+{
+    if (databaseProvider.Equals("postgres", StringComparison.OrdinalIgnoreCase))
+        options.UseNpgsql(connectionString);
+    else
+        options.UseSqlite(connectionString ?? GetDefaultSqlitePath());
+
+    options
+        .UseQueryTrackingBehavior(QueryTrackingBehavior.NoTracking)
+        .LogTo(Console.WriteLine)
+        .EnableSensitiveDataLogging()
+        .EnableDetailedErrors();
+});
+
+static string GetDefaultSqlitePath()
+{
+    var folder = Environment.SpecialFolder.LocalApplicationData;
+    var path = Environment.GetFolderPath(folder);
+    var dbPath = Path.Combine(path, "FlowingBot.db");
+    return $"Data Source={dbPath}";
+}
 
 var app = builder.Build();
 

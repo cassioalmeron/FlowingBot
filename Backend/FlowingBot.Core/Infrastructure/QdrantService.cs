@@ -10,12 +10,14 @@ namespace FlowingBot.Core.Infrastructure
     {
         public QdrantService()
         {
-            _qDrantClient = new QdrantClient("localhost");
+            var qdrantHost = Environment.GetEnvironmentVariable("QDRANT_HOST") ?? "localhost";
+            _qDrantClient = new QdrantClient(qdrantHost);
 
+            var ollamaEndpoint = Environment.GetEnvironmentVariable("OLLAMA_ENDPOINT") ?? "http://localhost:11434";
             _kernel = Kernel.CreateBuilder()
                 .AddOllamaTextEmbeddingGeneration(
                     modelId: "nomic-embed-text",
-                    endpoint: new Uri("http://localhost:11434"))
+                    endpoint: new Uri(ollamaEndpoint))
                 .Build();
         }
 
@@ -42,7 +44,7 @@ namespace FlowingBot.Core.Infrastructure
             return embedding.ToArray();
         }
 
-        public async Task Upsert(string collectionName, Services.FileContent file, string fileChunk, float[] embeddingArray)
+        public async Task Upsert(string collectionName, FileContent file, string fileChunk, float[] embeddingArray)
         {
             await _qDrantClient.UpsertAsync(
                 collectionName: collectionName,
