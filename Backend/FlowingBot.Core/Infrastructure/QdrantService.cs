@@ -13,10 +13,11 @@ namespace FlowingBot.Core.Infrastructure
             var qdrantHost = Environment.GetEnvironmentVariable("QDRANT_HOST") ?? "localhost";
             _qDrantClient = new QdrantClient(qdrantHost);
 
+            var embeddingModel = Environment.GetEnvironmentVariable("OLLAMA_EMBEDDING_MODEL") ?? "nomic-embed-text";
             var ollamaEndpoint = Environment.GetEnvironmentVariable("OLLAMA_ENDPOINT") ?? "http://localhost:11434";
             _kernel = Kernel.CreateBuilder()
                 .AddOllamaTextEmbeddingGeneration(
-                    modelId: "nomic-embed-text",
+                    modelId: embeddingModel,
                     endpoint: new Uri(ollamaEndpoint))
                 .Build();
         }
@@ -61,8 +62,6 @@ namespace FlowingBot.Core.Infrastructure
                         }
                     }
                 });
-
-
         }
 
         public async Task<string[]> QueryAsync(string collectionName, string queryText)

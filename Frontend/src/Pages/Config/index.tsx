@@ -5,7 +5,7 @@ import { showToast } from '../../Utils/toast'
 
 const Config = () => {
     const { isDarkMode, toggleDarkMode } = useTheme()
-    const [embeddingModel, setEmbeddingModel] = useState('')
+    const [chatModel, setChatModel] = useState('')
     const [openAIKey, setOpenAIKey] = useState('')
     const [source, setSource] = useState('OpenAI')
     const [loading, setLoading] = useState(true)
@@ -19,11 +19,10 @@ const Config = () => {
         try {
             setLoading(true)
             const configurations = await api.configurations.getAll()
-            
-            // Map configurations to form fields
+
             configurations.forEach(config => {
-                if (config.key === 'ModelName')
-                    setEmbeddingModel(config.value)
+                if (config.key === 'ChatModel')
+                    setChatModel(config.value)
                 else if (config.key === 'OpenAIKey')
                     setOpenAIKey(config.value)
                 else if (config.key === 'Source')
@@ -41,11 +40,11 @@ const Config = () => {
         try {
             setSaving(true)
             const configurations: Configuration[] = [
-                { key: 'ModelName', value: embeddingModel },
+                { key: 'ChatModel', value: chatModel },
                 { key: 'OpenAIKey', value: openAIKey },
                 { key: 'Source', value: source }
             ]
-            
+
             await api.configurations.save(configurations)
             showToast.success('Configuration saved successfully')
         } catch (error) {
@@ -71,13 +70,13 @@ const Config = () => {
             
             <div className="config-form">
                 <div className="form-group">
-                    <label htmlFor="embedding-model">Embedding Model</label>
+                    <label htmlFor="chat-model">Chat Model</label>
                     <input
                         type="text"
-                        id="embedding-model"
-                        value={embeddingModel}
-                        onChange={(e) => setEmbeddingModel(e.target.value)}
-                        placeholder="Enter embedding model"
+                        id="chat-model"
+                        value={chatModel}
+                        onChange={(e) => setChatModel(e.target.value)}
+                        placeholder="Enter chat model"
                         className="form-input"
                     />
                 </div>

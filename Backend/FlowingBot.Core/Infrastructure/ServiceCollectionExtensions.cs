@@ -18,12 +18,13 @@ namespace FlowingBot.Core.Infrastructure
             {
                 var configService = provider.GetRequiredService<ConfigurationGetService>();
                 var source = configService.GetValueSync("Source") ?? "Ollama";
-                var modelName = configService.GetValueSync("ModelName") ?? "llama3.2:latest";
+                var chatModel = configService.GetValueSync("ChatModel")
+                    ?? throw new InvalidOperationException("Chat model not configured. Set the 'ChatModel' configuration.");
 
                 return source switch
                 {
-                    "OpenAI" => CreateOpenAIChatClient(configService, modelName),
-                    "Ollama" => new OllamaChatClient(new Uri("http://localhost:11434"), modelName),
+                    "OpenAI" => CreateOpenAIChatClient(configService, chatModel),
+                    "Ollama" => new OllamaChatClient(new Uri("http://localhost:11434"), chatModel),
                     _ => throw new InvalidOperationException($"Invalid LLM source: {source}")
                 };
             });
