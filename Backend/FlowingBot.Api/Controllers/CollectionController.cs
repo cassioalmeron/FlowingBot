@@ -63,6 +63,10 @@ namespace FlowingBot.Api.Controllers
 
                 return Ok();
             }
+            catch (Exception ex)
+            {
+                return StatusCode(500, $"An error occurred while processing the files: {ex.Message}");
+            }
             finally
             {
                 foreach (var stream in streams)
@@ -71,7 +75,7 @@ namespace FlowingBot.Api.Controllers
         }
     }
 
-    public class CollectionRequestDto
+    public record CollectionRequestDto
     {
         public string Name { get; set; }
         public List<IFormFile> Files { get; set; }

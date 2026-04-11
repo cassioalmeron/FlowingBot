@@ -32,17 +32,17 @@ namespace FlowingBot.Core.Services
             return res;
         }
 
-        public async Task CreateCollection()
+        public async Task CreateCollection(string collectionName)
         {
-            await _service.CreateCollection("");
+            await _service.CreateCollection(collectionName);
         }
 
         public async Task GenerateEmbeddings(string collection, FileContent file) => 
             await GenerateEmbeddings(collection, new[] { file });
 
-        public async Task GenerateEmbeddings(string collection, FileContent[] files)
+        public async Task GenerateEmbeddings(string collectionName, FileContent[] files)
         {
-            await CreateCollection();
+            await CreateCollection(collectionName);
 
             foreach (var file in files)
             {
@@ -51,7 +51,7 @@ namespace FlowingBot.Core.Services
                     var embedding = await _service.GenerateEmbeddingAsync(fileChunk);
                     var embeddingArray = embedding.ToArray();
 
-                    await _service.Upsert("", file, fileChunk, embeddingArray);
+                    await _service.Upsert(collectionName, file, fileChunk, embeddingArray);
                 }
 
                 Console.WriteLine($"Processed file: {file.FileName}");
