@@ -48,7 +48,7 @@ namespace FlowingBot.Core.Services
 
             assistantMessage.Text = sb.ToString();
 
-            _context.SaveChangesAsync();
+            await _context.SaveChangesAsync(cancellationToken);
         }
     }
 }
