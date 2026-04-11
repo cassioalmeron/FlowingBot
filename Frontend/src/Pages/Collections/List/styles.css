@@ -1,0 +1,190 @@
+.collections-list-container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0;
+  animation: collections-list-fade-in 0.5s ease-out;
+}
+
+@keyframes collections-list-fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.collections-list-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.collections-list-title {
+  margin: 0 0 0.25rem 0;
+  color: var(--text-color);
+  font-size: 2.2em;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.collections-list-subtitle {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.collections-list-new-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.875rem 1.5rem;
+  background: linear-gradient(135deg, var(--primary-color), var(--primary-hover));
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 8px 24px rgba(91, 79, 255, 0.3);
+  letter-spacing: -0.01em;
+  font-family: inherit;
+  white-space: nowrap;
+}
+
+.collections-list-new-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(91, 79, 255, 0.4);
+}
+
+.collections-list-new-button:active {
+  transform: translateY(0);
+}
+
+.collections-list-loading {
+  display: flex;
+  justify-content: center;
+  padding: 4rem 0;
+}
+
+.collections-list-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 4rem 2rem;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px dashed var(--glass-border);
+  border-radius: 20px;
+  text-align: center;
+}
+
+.collections-list-empty h3 {
+  margin: 0;
+  font-size: 1.4rem;
+  color: var(--text-color);
+  font-weight: 700;
+}
+
+.collections-list-empty p {
+  margin: 0 0 0.5rem 0;
+  color: var(--text-secondary);
+  font-size: 1rem;
+}
+
+.collections-list-items {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+.collections-list-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  box-shadow: var(--glass-shadow);
+  transition: all 0.25s ease;
+}
+
+.collections-list-item:hover {
+  border-color: rgba(91, 79, 255, 0.3);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(91, 79, 255, 0.15);
+}
+
+.collections-list-item-name {
+  color: var(--text-color);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.collections-list-item-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.collections-list-action-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.625rem 1rem;
+  border-radius: 10px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.collections-list-query-button {
+  background: linear-gradient(135deg, rgba(91, 79, 255, 0.12), rgba(124, 93, 255, 0.08));
+  color: var(--primary-color);
+  border: 1px solid rgba(91, 79, 255, 0.25);
+}
+
+.collections-list-query-button:hover {
+  background: linear-gradient(135deg, rgba(91, 79, 255, 0.2), rgba(124, 93, 255, 0.15));
+  border-color: rgba(91, 79, 255, 0.45);
+  transform: translateY(-1px);
+}
+
+.collections-list-delete-button {
+  background: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+  border: 1px solid rgba(239, 68, 68, 0.25);
+}
+
+.collections-list-delete-button:hover {
+  background: rgba(239, 68, 68, 0.18);
+  border-color: rgba(239, 68, 68, 0.5);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 600px) {
+  .collections-list-item {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .collections-list-item-actions {
+    justify-content: flex-end;
+  }
+}

@@ -40,7 +40,7 @@ const Menu: React.FC = () => {
       <nav className="main-navigation">
         <div className="nav-links-section">
           <NavLink to="/" className="nav-link" end>Home</NavLink>
-          <NavLink to="/collection" className="nav-link">Collections</NavLink>
+          <NavLink to="/collections" className="nav-link">Collections</NavLink>
           <NavLink to="/config" className="nav-link">Config</NavLink>
           <NavLink to="/tests" className="nav-link">Tests</NavLink>
         </div>

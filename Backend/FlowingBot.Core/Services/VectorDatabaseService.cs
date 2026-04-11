@@ -8,6 +8,7 @@ namespace FlowingBot.Core.Services
     {
         Task<string[]> GetCollectionsAsync();
         Task CreateCollection(string collectionName);
+        Task DeleteCollectionAsync(string collectionName);
         Task<float[]> GenerateEmbeddingAsync(string chunk);
         Task Upsert(string collectionName, FileContent file, string fileChunk, float[] chunkArray);
         Task<string[]> QueryAsync(string collectionName, string queryText);
@@ -36,6 +37,9 @@ namespace FlowingBot.Core.Services
         {
             await _service.CreateCollection(collectionName);
         }
+
+        public async Task DeleteCollectionAsync(string collectionName) =>
+            await _service.DeleteCollectionAsync(collectionName);
 
         public async Task GenerateEmbeddings(string collection, FileContent file) => 
             await GenerateEmbeddings(collection, new[] { file });

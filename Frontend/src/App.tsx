@@ -6,7 +6,9 @@ import './App.css'
 import Chat from '@/Pages/Chat'
 import Home from '@/Pages/Home'
 import Tests from '@/Pages/Tests'
-import Collection from '@/Pages/Collection'
+import CollectionsList from '@/Pages/Collections/List'
+import CollectionsNew from '@/Pages/Collections/New'
+import CollectionsQuery from '@/Pages/Collections/Query'
 import { ThemeProvider } from '@/contexts/ThemeContext'
 import Config from '@/Pages/Config'
 
@@ -21,7 +23,9 @@ function App() {
               <Route path="/" element={<Home />} />
               <Route path="/chat/:chatId" element={<Chat />} />
               <Route path="/tests" element={<Tests />} />
-              <Route path="/collection" element={<Collection />} />
+              <Route path="/collections" element={<CollectionsList />} />
+              <Route path="/collections/new" element={<CollectionsNew />} />
+              <Route path="/collections/:name/query" element={<CollectionsQuery />} />
               <Route path="/config" element={<Config />} />
             </Routes>
             <ToastContainer

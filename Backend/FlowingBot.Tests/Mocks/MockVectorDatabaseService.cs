@@ -14,6 +14,9 @@ namespace FlowingBot.Tests.Mocks
             throw new NotImplementedException();
         }
 
+        public Task DeleteCollectionAsync(string collectionName) =>
+            Task.CompletedTask;
+
         public Task<float[]> GenerateEmbeddingAsync(string chunk)
         {
             throw new NotImplementedException();

@@ -1,55 +1,80 @@
-.collection-container {
+.collections-new-container {
   max-width: 700px;
   margin: 0 auto;
-  padding: 0;
-  background: var(--glass-bg);
-  backdrop-filter: var(--glass-blur);
+  animation: collections-new-fade-in 0.5s ease-out;
+}
+
+@keyframes collections-new-fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.collections-new-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.collections-new-title {
+  margin: 0;
+  color: var(--text-color);
+  font-size: 2em;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.collections-new-back-button {
+  padding: 0.625rem 1.25rem;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-color);
   border: 1px solid var(--glass-border);
-  border-radius: 20px;
-  box-shadow: var(--glass-shadow);
-  max-height: 90vh;
-  overflow-y: auto;
-  animation: slideInUp 0.6s ease-out;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
 }
 
-.collection-container::-webkit-scrollbar {
-  width: 6px;
+.collections-new-back-button:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.12);
+  transform: translateY(-1px);
 }
 
-.collection-container::-webkit-scrollbar-track {
-  background: transparent;
+.collections-new-back-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
-.collection-container::-webkit-scrollbar-thumb {
-  background: rgba(91, 79, 255, 0.3);
-  border-radius: 3px;
-}
-
-.collection-container::-webkit-scrollbar-thumb:hover {
-  background: rgba(91, 79, 255, 0.5);
-}
-
-.collection-form {
+.collections-new-form {
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
   padding: 2.5rem;
+  box-shadow: var(--glass-shadow);
 }
 
-.collection-input-group {
+.collections-new-input-group {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
 }
 
-.collection-label {
+.collections-new-label {
   font-weight: 700;
   color: var(--text-color);
   font-size: 1rem;
   letter-spacing: -0.01em;
 }
 
-.collection-input {
+.collections-new-input {
   padding: 0.875rem 1.25rem;
   border: 1px solid var(--input-border);
   border-radius: 12px;
@@ -58,24 +83,30 @@
   background-color: var(--input-bg);
   color: var(--text-color);
   backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
   transition: all 0.3s ease;
   box-shadow: var(--glass-shadow);
   font-family: inherit;
 }
 
-.collection-input:hover {
+.collections-new-input:hover:not(:disabled) {
   background-color: rgba(255, 255, 255, 0.12);
   border-color: rgba(91, 79, 255, 0.3);
 }
 
-.collection-input:focus {
+.collections-new-input:focus {
   outline: none;
   border-color: var(--primary-color);
   background-color: rgba(255, 255, 255, 0.15);
   box-shadow: var(--glass-shadow), 0 0 0 3px rgba(91, 79, 255, 0.15);
 }
 
-.collection-dropzone {
+.collections-new-input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.collections-new-dropzone {
   padding: 2.5rem;
   border: 2px dashed rgba(91, 79, 255, 0.3);
   border-radius: 16px;
@@ -84,19 +115,19 @@
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.collection-dropzone:hover {
+.collections-new-dropzone:hover {
   border-color: var(--primary-color);
   background: linear-gradient(135deg, rgba(91, 79, 255, 0.1), rgba(124, 93, 255, 0.08));
   box-shadow: 0 8px 20px rgba(91, 79, 255, 0.1);
 }
 
-.collection-dropzone.active {
+.collections-new-dropzone.active {
   border-color: var(--primary-color);
   background: linear-gradient(135deg, rgba(91, 79, 255, 0.15), rgba(124, 93, 255, 0.12));
   box-shadow: 0 12px 32px rgba(91, 79, 255, 0.2);
 }
 
-.collection-upload-message {
+.collections-new-upload-message {
   margin: 0;
   color: var(--text-secondary);
   text-align: center;
@@ -104,34 +135,60 @@
   font-weight: 500;
 }
 
-.collection-file-list {
+.collections-new-file-list {
   list-style: none;
   padding: 0;
-  margin: 1rem 0;
+  margin: 1rem 0 0 0;
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
 }
 
-.collection-file-item {
+.collections-new-file-item {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 1rem 1.25rem;
+  padding: 0.875rem 1.25rem;
   background: linear-gradient(135deg, rgba(91, 79, 255, 0.08), rgba(124, 93, 255, 0.05));
   border: 1px solid rgba(91, 79, 255, 0.15);
   border-radius: 12px;
   color: var(--text-color);
   font-weight: 500;
-  transition: all 0.3s ease;
+  transition: all 0.25s ease;
 }
 
-.collection-file-item:hover {
+.collections-new-file-item:hover {
   background: linear-gradient(135deg, rgba(91, 79, 255, 0.12), rgba(124, 93, 255, 0.08));
   border-color: rgba(91, 79, 255, 0.25);
 }
 
-.collection-submit-button {
+.collections-new-remove-file {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.collections-new-remove-file:hover:not(:disabled) {
+  background: rgba(239, 68, 68, 0.12);
+  border-color: rgba(239, 68, 68, 0.3);
+  color: #ef4444;
+}
+
+.collections-new-remove-file:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.collections-new-submit-button {
   padding: 1rem 2rem;
   background: linear-gradient(135deg, var(--primary-color), var(--primary-hover));
   color: white;
@@ -143,18 +200,19 @@
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   box-shadow: 0 8px 24px rgba(91, 79, 255, 0.3);
   letter-spacing: -0.01em;
+  font-family: inherit;
 }
 
-.collection-submit-button:hover:not(:disabled) {
+.collections-new-submit-button:hover:not(:disabled) {
   transform: translateY(-2px);
   box-shadow: 0 12px 36px rgba(91, 79, 255, 0.4);
 }
 
-.collection-submit-button:active:not(:disabled) {
+.collections-new-submit-button:active:not(:disabled) {
   transform: translateY(0);
 }
 
-.collection-submit-button:disabled {
+.collections-new-submit-button:disabled {
   opacity: 0.6;
   cursor: not-allowed;
-} 
+}

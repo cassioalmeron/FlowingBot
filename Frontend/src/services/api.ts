@@ -93,6 +93,10 @@ export const api = {
       const response = await axios.get<string[]>(`${BASE_URL}/Collection/Query?query=${query}&collection=${collection}`);
       return response.data;
     },
+
+    delete: async (name: string): Promise<void> => {
+      await axios.delete(`${BASE_URL}/Collection/${encodeURIComponent(name)}`);
+    },
   },
 
   // Configuration endpoints

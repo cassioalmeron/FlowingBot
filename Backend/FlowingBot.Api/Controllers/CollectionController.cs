@@ -29,6 +29,17 @@ namespace FlowingBot.Api.Controllers
             return queryResult;
         }
 
+        [HttpDelete("{name}")]
+        public async Task<IActionResult> Delete(string name)
+        {
+            var collections = await _vectorDatabaseService.GetCollectionsAsync();
+            if (!collections.Contains(name))
+                return NotFound();
+
+            await _vectorDatabaseService.DeleteCollectionAsync(name);
+            return Ok();
+        }
+
         [HttpPost]
         public async Task<IActionResult> Post([FromForm] CollectionRequestDto request)
         {

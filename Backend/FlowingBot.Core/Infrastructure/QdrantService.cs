@@ -38,6 +38,9 @@ namespace FlowingBot.Core.Infrastructure
                 vectorsConfig: new VectorParams { Size = 768, Distance = Distance.Cosine });
         }
 
+        public async Task DeleteCollectionAsync(string collectionName) =>
+            await _qDrantClient.DeleteCollectionAsync(collectionName);
+
         public async Task<float[]> GenerateEmbeddingAsync(string chunk)
         {
             var embeddingGenerator = _kernel.GetRequiredService<ITextEmbeddingGenerationService>();
