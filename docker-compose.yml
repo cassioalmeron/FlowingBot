@@ -3,7 +3,7 @@ version: '3.8'
 services:
   backend:
     build:
-      context: ./Backend
+      context: ./src/server
       args:
         - API_PORT=${API_PORT}
     container_name: ${APP_NAME}-backend
@@ -34,7 +34,7 @@ services:
 
   frontend:
     build:
-      context: ./Frontend
+      context: ./src/web
       args:
         - VITE_API_BASE_URL=${VITE_API_BASE_URL}
         - VITE_APP_NAME=${VITE_APP_NAME}

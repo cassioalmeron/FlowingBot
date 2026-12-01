@@ -2,6 +2,18 @@
 
 This guide walks you through setting up and running your FlowingBot application in Docker containers.
 
+## Reference
+
+For comprehensive Docker configuration analysis and generation, see the **docker-setup skill** at `.claude/skills/devops/docker-setup/SKILL.md`. This skill provides detailed workflows for:
+- Analyzing project structure and dependencies
+- Generating optimized multi-stage Dockerfiles
+- Creating production-ready docker-compose configurations
+- Setting up environment variables and build arguments
+- Validating Docker setup consistency
+- Handling special cases (Selenium/Chrome, multi-project solutions, etc.)
+
+This guide complements the skill by providing quick-start instructions and troubleshooting.
+
 ## Overview
 
 The Docker setup includes:
@@ -60,7 +72,7 @@ This will:
 
 ## Docker Configuration Details
 
-### Backend (Dockerfile in `./Backend`)
+### Backend (Dockerfile in `./src/server`)
 
 **Multi-stage build process**:
 1. **Stage 1 (Build)**: SDK image for restore and build
@@ -73,7 +85,7 @@ This will:
 - SQLite data persisted in named volume `/app/data`
 - Configurable port via `API_PORT` ARG from `.env`
 
-### Frontend (Dockerfile in `./Frontend`)
+### Frontend (Dockerfile in `./src/web`)
 
 **Multi-stage build process**:
 1. **Stage 1 (Build)**: Node 20 Alpine for npm install and build
@@ -85,7 +97,7 @@ This will:
 - API proxy configuration routes `/api/*` requests to backend
 - Static asset caching headers
 
-### Nginx Configuration (`./Frontend/nginx.conf`)
+### Nginx Configuration (`./src/web/nginx.conf`)
 
 - SPA routing: All unknown routes serve `/index.html`
 - API proxy: Requests to `/api/*` proxied to backend service
@@ -185,7 +197,7 @@ docker-compose down -v
 
 ### Frontend Can't Connect to Backend
 1. Verify `VITE_API_BASE_URL` in `.env` matches `API_PORT`
-2. Check nginx proxy configuration in `Frontend/nginx.conf`
+2. Check nginx proxy configuration in `src/web/nginx.conf`
 3. Ensure backend service is healthy: `docker-compose ps`
 
 ### API Health Check Failing
