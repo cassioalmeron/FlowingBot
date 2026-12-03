@@ -1,6 +1,6 @@
-﻿using System;
+using System;
+using FlowingBot.Core.Migrations.ProviderTypes;
 using Microsoft.EntityFrameworkCore.Migrations;
-using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 
 #nullable disable
 
@@ -12,16 +12,17 @@ namespace FlowingBot.Core.Migrations
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
+            var providerTypes = MigrationProviderTypes.For(migrationBuilder.ActiveProvider);
+
             migrationBuilder.CreateTable(
                 name: "Chats",
                 columns: table => new
                 {
-                    Id = table.Column<int>(type: "integer", nullable: false)
-                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
-                    Title = table.Column<string>(type: "text", nullable: false),
-                    AssistantText = table.Column<string>(type: "text", nullable: false),
-                    CollectionName = table.Column<string>(type: "text", nullable: false),
-                    Timestamp = table.Column<DateTime>(type: "timestamp with time zone", nullable: false)
+                    Id = providerTypes.AsAutoIncrementPrimaryKey(table.Column<int>(nullable: false)),
+                    Title = table.Column<string>(nullable: false),
+                    AssistantText = table.Column<string>(nullable: false),
+                    CollectionName = table.Column<string>(nullable: false),
+                    Timestamp = table.Column<DateTime>(type: providerTypes.DateTime, nullable: false)
                 },
                 constraints: table =>
                 {
@@ -32,10 +33,9 @@ namespace FlowingBot.Core.Migrations
                 name: "Configurations",
                 columns: table => new
                 {
-                    Id = table.Column<int>(type: "integer", nullable: false)
-                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
-                    Key = table.Column<string>(type: "text", nullable: false),
-                    Value = table.Column<string>(type: "text", nullable: false)
+                    Id = providerTypes.AsAutoIncrementPrimaryKey(table.Column<int>(nullable: false)),
+                    Key = table.Column<string>(nullable: false),
+                    Value = table.Column<string>(nullable: false)
                 },
                 constraints: table =>
                 {
@@ -46,12 +46,11 @@ namespace FlowingBot.Core.Migrations
                 name: "Messages",
                 columns: table => new
                 {
-                    Id = table.Column<int>(type: "integer", nullable: false)
-                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
-                    ChatId = table.Column<int>(type: "integer", nullable: false),
-                    Role = table.Column<int>(type: "integer", nullable: false),
-                    Text = table.Column<string>(type: "text", nullable: false),
-                    Timestamp = table.Column<DateTime>(type: "timestamp with time zone", nullable: false)
+                    Id = providerTypes.AsAutoIncrementPrimaryKey(table.Column<int>(nullable: false)),
+                    ChatId = table.Column<int>(nullable: false),
+                    Role = table.Column<int>(nullable: false),
+                    Text = table.Column<string>(nullable: false),
+                    Timestamp = table.Column<DateTime>(type: providerTypes.DateTime, nullable: false)
                 },
                 constraints: table =>
                 {
