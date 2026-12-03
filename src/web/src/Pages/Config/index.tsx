@@ -1,6 +1,6 @@
 import { useTheme } from '@/contexts/ThemeContext'
 import { useState, useEffect } from 'react'
-import { api, Configuration } from '../../services/api'
+import { api, type Configuration } from '../../services/api'
 import { showToast } from '../../Utils/toast'
 
 const Config = () => {

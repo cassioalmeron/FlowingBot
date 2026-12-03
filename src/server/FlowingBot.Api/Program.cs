@@ -1,10 +1,13 @@
+using FlowingBot.Api;
 using FlowingBot.Core;
 using FlowingBot.Core.Infrastructure;
 using FlowingBot.Api.Middleware;
 using FlowingBot.Api.Filters;
-using FlowingBot.Core.Services;
 using Serilog;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Diagnostics;
+
+DotNetEnv.Env.TraversePath().Load();
 
 var folder = Environment.SpecialFolder.LocalApplicationData;
 var path = Environment.GetFolderPath(folder);
@@ -30,7 +33,12 @@ Log.Information("Starting the application...");
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Host.UseSerilog(Log.Logger);
+builder.Host.UseSerilog(
+    (context, configuration) => configuration.WriteTo.Logger(Log.Logger),
+    preserveStaticLogger: true,
+    writeToProviders: true);
+
+builder.AddApiTelemetry();
 
 builder.Services.AddCors(options =>
 {
@@ -62,20 +70,22 @@ builder.Services.AddInfrastructuralServices();
 
 var databaseProvider = Environment.GetEnvironmentVariable("DATABASE_PROVIDER") ?? "sqlite";
 var connectionString = Environment.GetEnvironmentVariable("DATABASE_CONNECTION_STRING");
-//var databaseProvider = "postgres";
-//var connectionString = "Host=localhost;Port=5432;Database=FlowingBot;Username=postgres;Password=postgres";
+//databaseProvider = "postgres";
+//connectionString = "Host=localhost;Port=5432;Database=FlowingBot;Username=postgres;Password=postgres";
 
 builder.Services.AddDbContext<FlowingBotDbContext>((sp, options) =>
 {
     if (databaseProvider.Equals("postgres", StringComparison.OrdinalIgnoreCase))
-        options.UseNpgsql(connectionString);
+        // The model snapshot is generated on SQLite, so on Postgres EF always reports column-type
+        // differences; log the pending model changes instead of throwing.
+        options.UseNpgsql(connectionString)
+            .ConfigureWarnings(w => w.Log(RelationalEventId.PendingModelChangesWarning));
     else
         options.UseSqlite(connectionString ?? GetDefaultSqlitePath());
 
     options
         .UseQueryTrackingBehavior(QueryTrackingBehavior.NoTracking)
         .LogTo(Console.WriteLine)
-        .EnableSensitiveDataLogging()
         .EnableDetailedErrors();
 });
 

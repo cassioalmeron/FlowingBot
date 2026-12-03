@@ -17,7 +17,7 @@ This guide complements the skill by providing quick-start instructions and troub
 ## Overview
 
 The Docker setup includes:
-- **Backend**: .NET 8.0 ASP.NET Core API with SQLite database
+- **Backend**: .NET 10.0 ASP.NET Core API with SQLite database
 - **Frontend**: React/Vite application served through Nginx
 - **Networking**: Docker network for inter-service communication
 - **Data Persistence**: Named volume for SQLite database
@@ -137,6 +137,8 @@ This will:
 | `OLLAMA_MODEL_NAME` | llama3.2:latest | Ollama model name |
 | `OPENAI_API_KEY` | (empty) | OpenAI API key |
 | `OPENAI_MODEL_NAME` | (empty) | OpenAI model name |
+| `OTEL_EXPORTER_OTLP_ENDPOINT` | (empty) | OTLP collector endpoint; `http://host.docker.internal:18889` reaches the dashboard from `scripts/otel-dashboard.ps1`. Empty disables telemetry |
+| `OTEL_EXPORTER_OTLP_PROTOCOL` | (empty) | OTLP protocol (`grpc`) |
 | `VITE_API_BASE_URL` | http://localhost:5000/api | Frontend API endpoint |
 | `VITE_APP_NAME` | FlowingBot | Frontend application name |
 

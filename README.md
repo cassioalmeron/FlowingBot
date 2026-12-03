@@ -4,12 +4,13 @@ A Retrieval-Augmented-Generation (RAG) chat application: upload documents into n
 
 ## Stack
 
-- **Frontend:** React 19, TypeScript, Vite, React Router, Jest
-- **Backend:** .NET 8, ASP.NET Core, Entity Framework Core
+- **Frontend:** React 19, TypeScript, Vite 7, React Router, Jest
+- **Backend:** .NET 10, ASP.NET Core, Entity Framework Core
 - **Database:** SQLite (default/local) or PostgreSQL, switchable via configuration — no code changes needed
 - **Vector DB:** [Qdrant](https://qdrant.tech/)
 - **LLM providers:** [Ollama](https://ollama.com/) (local) or OpenAI, via `Microsoft.Extensions.AI`
 - **Logging:** Serilog
+- **Telemetry:** OpenTelemetry (traces, metrics, logs over OTLP), see [docs/opentelemetry.md](docs/opentelemetry.md)
 - **Infra:** Docker, Docker Compose, Nginx
 
 ## Project Structure
@@ -23,7 +24,8 @@ src/
     FlowingBot.Tests/       MSTest unit tests
   web/                      React/Vite frontend
     src/Pages/              Home, Chat, Config, Collections (List/New/Query), Tests
-    src/Components/         Menu, ConfirmationModal, Spinner, icons
+    src/Components/         Menu, ConfirmationModal, Spinner, icons, Grid, NewButton, EditButton, DeleteButton
+    src/styles/Common.css   Shared table, header, button and modal styles (use the design tokens in src/index.css)
     src/services/api.ts     API client (current)
 docs/                       Feature task logs and business-rules docs
 docker-compose.yml
@@ -33,7 +35,7 @@ DOCKER_SETUP.md             Full Docker reference & troubleshooting
 ## Prerequisites
 
 Running locally (outside Docker) requires:
-- .NET 8 SDK
+- .NET 10 SDK
 - Node.js (for the frontend)
 - An LLM provider: [Ollama](https://ollama.com/) running locally, and/or an OpenAI API key
 - A running [Qdrant](https://qdrant.tech/) instance reachable at `QDRANT_HOST` — Qdrant is **not** bundled in `docker-compose.yml` and must be started separately
@@ -68,7 +70,11 @@ See `.env.example` for the full template. Key variables:
 | `OLLAMA_ENDPOINT` / `OLLAMA_EMBEDDING_MODEL` | Ollama endpoint and embedding model (embeddings always go through Ollama) |
 | `OLLAMA_MODEL_NAME` | Chat model when `Source=Ollama` |
 | `OPENAI_API_KEY` / `OPENAI_MODEL_NAME` | Chat model when `Source=OpenAI` |
+| `OTEL_EXPORTER_OTLP_ENDPOINT` | OTLP collector endpoint (e.g. `http://localhost:18889`); empty or unset disables telemetry |
+| `OTEL_EXPORTER_OTLP_PROTOCOL` | OTLP protocol (`grpc`) |
 | `VITE_API_BASE_URL` | Frontend's API base URL |
+
+When running locally, the API loads the env file at the repository root on startup (DotNetEnv, searching up from the working directory). In Docker no such file exists inside the container and the variables come from the compose environment.
 
 Note: chat LLM provider (Ollama vs OpenAI) and model name are also configurable at runtime from the app's **Config** page, stored in the database.
 
@@ -96,6 +102,10 @@ dotnet clean
 ```
 
 Database migrations apply automatically when the API starts.
+
+### Telemetry
+
+To see traces, metrics and logs locally, start the Aspire Dashboard with `./scripts/otel-dashboard.ps1` (UI at http://localhost:18888), set `OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:18889` and `OTEL_EXPORTER_OTLP_PROTOCOL=grpc` in the root env file, then run the API. When the API runs in Docker, use `http://host.docker.internal:18889` instead, since `localhost` inside the container is the container itself. Details in [docs/opentelemetry.md](docs/opentelemetry.md).
 
 ## Testing
 

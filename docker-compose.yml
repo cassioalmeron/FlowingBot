@@ -20,6 +20,8 @@ services:
       - Ollama__ModelName=${OLLAMA_MODEL_NAME}
       - OpenAI__ApiKey=${OPENAI_API_KEY}
       - OpenAI__ModelName=${OPENAI_MODEL_NAME}
+      - OTEL_EXPORTER_OTLP_ENDPOINT=${OTEL_EXPORTER_OTLP_ENDPOINT}
+      - OTEL_EXPORTER_OTLP_PROTOCOL=${OTEL_EXPORTER_OTLP_PROTOCOL}
     volumes:
       - backend-data:/app/data
     networks:

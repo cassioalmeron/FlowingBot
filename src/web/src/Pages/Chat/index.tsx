@@ -3,7 +3,7 @@ import { useParams, useLocation } from 'react-router-dom'
 import ReactMarkdown from 'react-markdown'
 import './styles.css'
 import { ReplaceStreamingEmbeddings } from '../../Utils/Util'
-import { api, Message } from '../../api'
+import { api, type Message } from '../../api'
 import Spinner from '../../Components/Spinner'
 import { showToast } from '../../Utils/toast'
 
